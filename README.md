@@ -41,6 +41,7 @@ There are various ways you can contribute:
 = 3.6.2 November 17, 2026 =
 
 -   Tweak: The code reference at [docs.easypropertylistings.com.au](https://docs.easypropertylistings.com.au/) is now built with ApiGen 7. It covers the Elementor widgets and every action and filter hook, shows the version each function was added or changed in, and old links still work.
+-   Tweak: The FeedSync message in the dashboard now links to a page that explains moving from legacy FeedSync: what happens after 5 December, the steps, and the plans.
 
 = 3.6.1 November 17, 2026 =
 
