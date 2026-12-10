@@ -41,6 +41,7 @@ There are various ways you can contribute:
 = 3.6.2 November 17, 2026 =
 
 -   Tweak: The code reference at [docs.easypropertylistings.com.au](https://docs.easypropertylistings.com.au/) is now built with ApiGen 7. It covers the Elementor widgets and every action and filter hook, shows the version each function was added or changed in, and old links still work.
+-   Fix: Editing a listing that has no coordinates looks up the listing's own address. Before, the map was centred on Australia and the centre of Australia was written into Coordinates, so pressing Update saved the wrong location.
 
 = 3.6.1 November 17, 2026 =
 
