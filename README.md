@@ -41,6 +41,7 @@ There are various ways you can contribute:
 = 3.6.2 November 17, 2026 =
 
 -   Tweak: The code reference at [docs.easypropertylistings.com.au](https://docs.easypropertylistings.com.au/) is now built with ApiGen 7. It covers the Elementor widgets and every action and filter hook, shows the version each function was added or changed in, and old links still work.
+-   Fix: Open car spaces are counted in a listing's parking total, so a listing with only open spaces shows its parking icon. Elementor's parking icon uses the same total, and the Car Spaces search finds listings by open spaces too. If you added the code library snippet that counted open spaces, it is ignored now, so they aren't counted twice; you can remove it.
 
 = 3.6.1 November 17, 2026 =
 
