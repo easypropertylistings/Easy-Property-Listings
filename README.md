@@ -41,6 +41,7 @@ There are various ways you can contribute:
 = 3.6.2 November 17, 2026 =
 
 -   Tweak: The code reference at [docs.easypropertylistings.com.au](https://docs.easypropertylistings.com.au/) is now built with ApiGen 7. It covers the Elementor widgets and every action and filter hook, shows the version each function was added or changed in, and old links still work.
+-   Fix: Gallery and Carousel image boxes: images picked from the Media Library are added, including older images without the admin preview size. Images that aren't attached to anything are attached to the listing when you update it; images attached to another listing stay there and are used by ID. A listing with no images shows new images straight away, the delete button works on them, an image picked twice is listed once, and the notices no longer say "slider" in every box.
 
 = 3.6.1 November 17, 2026 =
 
