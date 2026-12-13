@@ -48,6 +48,7 @@ There are various ways you can contribute:
 -   Fix: Editing a listing that has no coordinates looks up the listing's own address. Before, the map was centred on Australia and the centre of Australia was written into Coordinates, so pressing Update saved the wrong location.
 -   Fix: Gallery and Carousel image boxes: images picked from the Media Library are added, including older images without the admin preview size. Images that aren't attached to anything are attached to the listing when you update it; images attached to another listing stay there and are used by ID. A listing with no images shows new images straight away, the delete button works on them, an image picked twice is listed once, and the notices no longer say "slider" in every box.
 -   Fix: Open car spaces are counted in a listing's parking total, so a listing with only open spaces shows its parking icon. Elementor's parking icon uses the same total, and the Car Spaces search finds listings by open spaces too. If you added the code library snippet that counted open spaces, it is ignored now, so they aren't counted twice; you can remove it.
+-   Tweak: Tested up to WordPress 7.2.
 
 = 3.6.1 November 17, 2026 =
 
