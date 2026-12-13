@@ -54,6 +54,7 @@ function epl_get_admin_screens() {
  * @since 3.5.4  Display warning note when display address is unchecked.
  * @since 3.5.8  Using version 3.55 of gmap to avoid Deprecation notice for markers.
  * @since 3.5.16 New: Unified image management featured for use in extensions.
+ * @since 3.6.2  Google Maps v=weekly: 3.55 is retired, Google answers it with a RetiredVersion warning and serves weekly anyway.
  *
  * @return void
  */
@@ -88,7 +89,7 @@ function epl_admin_enqueue_scripts( $screen ) {
 
 	if ( 'edit.php' === $screen || 'post.php' === $screen || 'post-new.php' === $screen || 'easy-property-listings_page_epl-extensions' === $screen || 'easy-property-listings_page_epl-settings' === $screen || 'easy-property-listings_page_epl-extensions' === $screen ) {
 
-		$googleapiurl       = 'https://maps.googleapis.com/maps/api/js?v=3.55&callback=Function.prototype&loading=async';
+		$googleapiurl       = 'https://maps.googleapis.com/maps/api/js?v=weekly&callback=Function.prototype&loading=async';
 		$epl_google_api_key = epl_get_option( 'epl_google_api_key' );
 		if ( ! empty( $epl_google_api_key ) ) {
 			$googleapiurl = $googleapiurl . '&key=' . epl_get_option( 'epl_google_api_key' );
@@ -132,6 +133,7 @@ add_action( 'admin_enqueue_scripts', 'epl_admin_enqueue_scripts' );
  * @since 3.5.1  Tweak: Google Maps Prefixed to: epl-google-map-v-3
  * @since 3.5.2  New: Google Maps load asynchoronously.
  * @since 3.5.3  Ajax nonce in JS vars.
+ * @since 3.6.2  Google Maps v=weekly (3.55 is retired). The single listing map waits for Google to finish loading, see default_map in jquery-front-scripts.js.
  */
 function epl_wp_enqueue_scripts() {
 
@@ -143,7 +145,7 @@ function epl_wp_enqueue_scripts() {
 
 	if ( is_epl_post() && shortcode_exists( 'listing_map' ) ) {
 
-		$googleapiurl       = 'https://maps.googleapis.com/maps/api/js?v=3.55&libraries=marker&loading=async&callback=EPL_Default_Map_Loader';
+		$googleapiurl       = 'https://maps.googleapis.com/maps/api/js?v=weekly&libraries=marker&loading=async&callback=EPL_Default_Map_Loader';
 		$epl_google_api_key = epl_get_option( 'epl_google_api_key' );
 		if ( ! empty( $epl_google_api_key ) ) {
 			$googleapiurl = $googleapiurl . '&key=' . epl_get_option( 'epl_google_api_key' );

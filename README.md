@@ -43,6 +43,8 @@ There are various ways you can contribute:
 -   Tweak: The code reference at [docs.easypropertylistings.com.au](https://docs.easypropertylistings.com.au/) is now built with ApiGen 7. It covers the Elementor widgets and every action and filter hook, shows the version each function was added or changed in, and old links still work.
 -   Security: Listing search now cleans every search value it receives, including ones read straight from the web address. Thanks Peter Wilfahrt.
 -   Tweak: The FeedSync message in the dashboard now links to a page that explains moving from legacy FeedSync: what happens after 5 December, the steps, and the plans.
+-   Fix: The Google map on a single listing could stay blank ("google.maps.Geocoder is not a constructor"). It now waits for Google Maps to finish loading, and draws each map once.
+-   Tweak: Google Maps loads the weekly version. Version 3.55 is retired.
 
 = 3.6.1 November 17, 2026 =
 
