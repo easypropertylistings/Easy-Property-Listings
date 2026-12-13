@@ -98,7 +98,8 @@ module.exports = function( grunt ) {
 					'**/*.php', // Include all files
 					'!node_modules/**', // Exclude node_modules/
 					'!apigen/**', // Exclude apigen/
-					'!epl-apidocs/**'// Exclude apigen/
+					'!epl-apidocs/**', // Exclude apigen/
+					'!.*/**' // Exclude hidden folders, e.g. .claude/worktrees (a second copy of the plugin).
 				],
 				expand: true
 			}
@@ -116,7 +117,8 @@ module.exports = function( grunt ) {
 						'epl-apidocs/.*',
 						'apigen/.*',
 						'tests/.*',
-						'tmp/.*'
+						'tmp/.*',
+						'\\..*' // Hidden folders, e.g. .claude/worktrees (a second copy of the plugin).
 					],
 					updateTimestamp: true,    // Whether the POT-Creation-Date should be updated without other changes.
 					potHeaders: {
