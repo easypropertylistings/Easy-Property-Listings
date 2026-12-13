@@ -1677,9 +1677,38 @@ if ( ! class_exists( 'EPL_Property_Meta' ) ) :
 		}
 
 		/**
+		 * Total parking spaces: garages, carports and open spaces.
+		 *
+		 * Before 3.6.2 open spaces were left out, and the code library had a snippet
+		 * (my_epl_add_open_parking_spaces_callback) that added them through the
+		 * epl_total_parking_spaces filter. Those callbacks are removed here so a site
+		 * still running one doesn't count open spaces twice.
+		 *
+		 * @since 3.6.2
+		 * @return mixed Number of spaces, filtered by epl_total_parking_spaces.
+		 */
+		public function get_parking_spaces_total() {
+
+			$garages     = intval( $this->get_property_meta( 'property_garage' ) );
+			$carports    = intval( $this->get_property_meta( 'property_carport' ) );
+			$open_spaces = intval( $this->get_property_meta( 'property_open_spaces' ) );
+
+			$snippets_that_added_open_spaces = array(
+				'my_epl_add_open_parking_spaces_callback',
+				'epl_pro_add_open_parking_spaces_callback',
+				'mhc_epl_add_open_parking_spaces_callback',
+			);
+			foreach ( $snippets_that_added_open_spaces as $snippet ) {
+				remove_filter( 'epl_total_parking_spaces', $snippet );
+			}
+
+			return apply_filters( 'epl_total_parking_spaces', $garages + $carports + $open_spaces );
+		}
+
+		/**
 		 * Get Parking
 		 *
-		 * Caluclated value based on number of garages + carports
+		 * Total of garages, carports and open spaces.
 		 *
 		 * @since 2.0
 		 * @param string $returntype Options i = span, v = raw value, t = text, d = string, l = list item, s = svg icon.
@@ -1687,6 +1716,7 @@ if ( ! class_exists( 'EPL_Property_Meta' ) ) :
 		 * @since 3.4.20 New filter epl_total_parking_spaces for value.
 		 * @since 3.4.21 Removed first check.
 		 * @since 3.5.0 Added filter for empty values.
+		 * @since 3.6.2 Open spaces are counted, so a listing with only open spaces shows its parking.
 		 */
 		public function get_property_parking( $returntype = 'i' ) {
 
@@ -1696,11 +1726,8 @@ if ( ! class_exists( 'EPL_Property_Meta' ) ) :
 			$returntype = 'i' === $returntype && epl_get_option( 'epl_icons_svg_listings' ) === 'on' ? 's' : $returntype;
 			$returntype = apply_filters( 'epl_get_property_parking_spaces_return_type', $returntype );
 
-			$property_garage  = intval( $this->get_property_meta( 'property_garage' ) );
-			$property_carport = intval( $this->get_property_meta( 'property_carport' ) );
-			$value            = $property_carport + $property_garage;
-			$value            = apply_filters( 'epl_total_parking_spaces', $value );
-			$label            = apply_filters( 'epl_get_parking_spaces_label', __( 'Parking Spaces', 'easy-property-listings' ) );
+			$value = $this->get_parking_spaces_total();
+			$label = apply_filters( 'epl_get_parking_spaces_label', __( 'Parking Spaces', 'easy-property-listings' ) );
 
 			if ( 0 === $value ) {
 				return apply_filters( 'epl_get_parking_spaces_empty_value', null, $returntype, $value, $label );
