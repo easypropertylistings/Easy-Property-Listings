@@ -47,6 +47,15 @@ class EPL_Admin_Messages {
 	const FEEDSYNC_URL = 'https://feedsync.com.au/';
 
 	/**
+	 * How to move from legacy FeedSync: what happens after 5 December, the steps and the plans.
+	 * The "Move to FeedSync" buttons go here; "Open FeedSync" (already moved) still goes to FEEDSYNC_URL.
+	 *
+	 * @since 3.6.2
+	 * @var string
+	 */
+	const MIGRATE_URL = 'https://easypropertylistings.com.au/migrate-feedsync/';
+
+	/**
 	 * Last day legacy FeedSync is supported (Y-m-d). The deadline line shows until the end of this day.
 	 *
 	 * @var string
@@ -423,6 +432,7 @@ class EPL_Admin_Messages {
 	 *
 	 * @return void
 	 * @since 3.6
+	 * @since 3.6.2 Move to FeedSync goes to the migrate-feedsync page (how to move, steps, plans) instead of the feedsync.com.au home page.
 	 */
 	private static function render_creative_a() {
 		?>
@@ -441,7 +451,7 @@ class EPL_Admin_Messages {
 					<?php self::render_deadline(); ?>
 				</div>
 				<div class="epl-msg__cta">
-					<a class="epl-msg__button" href="<?php echo esc_url( self::FEEDSYNC_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Move to FeedSync →', 'easy-property-listings' ); ?></a>
+					<a class="epl-msg__button" href="<?php echo esc_url( self::MIGRATE_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Move to FeedSync →', 'easy-property-listings' ); ?></a>
 					<span><?php esc_html_e( 'Built for real estate feeds · since 2011', 'easy-property-listings' ); ?></span>
 				</div>
 				<?php self::render_dismiss( 'a' ); ?>
@@ -455,6 +465,7 @@ class EPL_Admin_Messages {
 	 *
 	 * @return void
 	 * @since 3.6
+	 * @since 3.6.2 Move to FeedSync goes to the migrate-feedsync page (how to move, steps, plans) instead of the feedsync.com.au home page.
 	 */
 	private static function render_creative_b() {
 		?>
@@ -463,7 +474,7 @@ class EPL_Admin_Messages {
 				<?php self::render_wire( 3 ); ?>
 				<span class="epl-msg__badge"><?php esc_html_e( 'Slow site?', 'easy-property-listings' ); ?></span>
 				<div class="epl-msg__text"><?php self::render_from(); ?><strong><?php esc_html_e( 'Website slow when your imports run?', 'easy-property-listings' ); ?></strong> <?php esc_html_e( 'Move to FeedSync and your CRM syncs straight to your site. No imports at all.', 'easy-property-listings' ); ?><?php self::render_deadline(); ?></div>
-				<a class="epl-msg__button" href="<?php echo esc_url( self::FEEDSYNC_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Move to FeedSync', 'easy-property-listings' ); ?></a>
+				<a class="epl-msg__button" href="<?php echo esc_url( self::MIGRATE_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Move to FeedSync', 'easy-property-listings' ); ?></a>
 				<?php self::render_dismiss( 'b' ); ?>
 			</div>
 		</div>
@@ -476,6 +487,7 @@ class EPL_Admin_Messages {
 	 * @param bool $dismissible Show the dismiss control. False on the Add Ons page.
 	 * @return void
 	 * @since 3.6
+	 * @since 3.6.2 Move to FeedSync goes to the migrate-feedsync page (how to move, steps, plans) instead of the feedsync.com.au home page.
 	 */
 	private static function render_creative_c( $dismissible = true ) {
 		if ( self::has_companion() ) {
@@ -517,7 +529,7 @@ class EPL_Admin_Messages {
 						</p>
 						<?php self::render_deadline(); ?>
 					</div>
-					<a class="epl-msg__button" href="<?php echo esc_url( self::FEEDSYNC_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Move to FeedSync →', 'easy-property-listings' ); ?></a>
+					<a class="epl-msg__button" href="<?php echo esc_url( self::MIGRATE_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Move to FeedSync →', 'easy-property-listings' ); ?></a>
 				</div>
 				<div class="epl-msg__lanes" aria-hidden="true">
 					<div class="epl-msg__lane">
