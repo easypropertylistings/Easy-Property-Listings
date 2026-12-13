@@ -441,6 +441,9 @@ Discover [What's New](https://easypropertylistings.com.au/whats-new/?utm_source=
 
 == Upgrade Notice ==
 
+= 3.6.2 =
+Fixes Google maps that could stay blank on single listings, adding Media Library images in the listing image boxes, and open car spaces missing from the parking count.
+
 = 3.6.1 =
 Under offer listings show only the Under Offer label again, as before 3.6, because NSW paused its new price advertising rules. Updating switches the setting back to hide once, even if it was on in 3.6. To show the price, see Settings > Labels > Under Offer Price Display.
 
