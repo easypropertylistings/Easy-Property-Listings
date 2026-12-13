@@ -46,6 +46,7 @@ There are various ways you can contribute:
 -   Fix: The Google map on a single listing could stay blank ("google.maps.Geocoder is not a constructor"). It now waits for Google Maps to finish loading, and draws each map once.
 -   Tweak: Google Maps loads the weekly version. Version 3.55 is retired.
 -   Fix: Editing a listing that has no coordinates looks up the listing's own address. Before, the map was centred on Australia and the centre of Australia was written into Coordinates, so pressing Update saved the wrong location.
+-   Fix: Gallery and Carousel image boxes: images picked from the Media Library are added, including older images without the admin preview size. Images that aren't attached to anything are attached to the listing when you update it; images attached to another listing stay there and are used by ID. A listing with no images shows new images straight away, the delete button works on them, an image picked twice is listed once, and the notices no longer say "slider" in every box.
 
 = 3.6.1 November 17, 2026 =
 

@@ -242,6 +242,7 @@ if ( ! class_exists( 'EPL_Admin_Images' ) ) :
 		 *
 		 * @since 3.5.16
 		 * @since 3.5.18 Added nonce check.
+		 * @since 3.6.2 Images picked from the Media Library that aren't attached to anything are attached to this listing, so every gallery add-on shows them.
 		 */
 		public function process_save_data( $post_id ) {
 
@@ -266,8 +267,46 @@ if ( ! class_exists( 'EPL_Admin_Images' ) ) :
 				$enabled_thumbs = array_map( 'absint', wp_unslash( $_POST[ $enabled_thumbs_key ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
 				$enabled_thumbs = array_filter( $enabled_thumbs );
 				update_post_meta( $post_id, $enabled_thumbs_key, $enabled_thumbs );
+				$this->attach_unattached_images( $post_id, $enabled_thumbs );
 			} else {
 				update_post_meta( $post_id, $enabled_thumbs_key, array() );
+			}
+		}
+
+		/**
+		 * Attach images picked from the Media Library to this listing.
+		 *
+		 * Only images that aren't attached to anything are attached. An image
+		 * attached to another listing stays there, so that listing keeps its
+		 * gallery; its ID is still saved in the enabled list, which the box and
+		 * the gallery add-ons read.
+		 *
+		 * @param int   $post_id   Listing ID.
+		 * @param array $image_ids Attachment IDs switched on in the box.
+		 *
+		 * @since 3.6.2
+		 */
+		private function attach_unattached_images( $post_id, $image_ids ) {
+
+			foreach ( $image_ids as $image_id ) {
+
+				$image = get_post( $image_id );
+
+				$is_unattached_image = $image
+					&& 'attachment' === $image->post_type
+					&& 0 === (int) $image->post_parent
+					&& wp_attachment_is_image( $image_id );
+
+				if ( ! $is_unattached_image || ! current_user_can( 'edit_post', $image_id ) ) {
+					continue;
+				}
+
+				wp_update_post(
+					array(
+						'ID'          => $image_id,
+						'post_parent' => $post_id,
+					)
+				);
 			}
 		}
 
@@ -329,6 +368,7 @@ if ( ! class_exists( 'EPL_Admin_Images' ) ) :
 		 * @since 3.5.16
 		 * @since 3.5.18 Array search improvements and better checks for attachments.
 		 * @since 3.5.24 Support for getting original image order.
+		 * @since 3.6.2 A listing with no images gets the same list markup, so images added before the first save appear. Notices no longer say "slider" in every gallery box.
 		 */
 		public function epl_images_management_callback( $post ) {
 
@@ -522,16 +562,25 @@ if ( ! class_exists( 'EPL_Admin_Images' ) ) :
 
 				<?php else : ?>
 
-					<div class="update-nag">
-						<?php esc_html_e( 'Add images to the slider using add media button.', 'easy-property-listings' ); ?>
+					<?php
+					// No hidden enabled_thumbs input here: saving a listing with no images must not
+					// record a selection, or images imported later would load switched off.
+					?>
+					<div class="update-nag epl-listing-attachments-empty-notice">
+						<?php esc_html_e( 'No images yet. Upload images or pick them from the Media Library with the button below.', 'easy-property-listings' ); ?>
 					</div>
-					<ul id="epl-<?php echo esc_attr( $extension ); ?>-post-attachments" class="epl-<?php echo esc_attr( $extension ); ?>-post-attachments"></ul>
+					<ul
+						data-prefix="<?php echo esc_attr( $prefix ); ?>"
+						data-extension="<?php echo esc_attr( $extension ); ?>"
+						id="epl-<?php echo esc_attr( $extension ); ?>-post-attachments"
+						class="epl-<?php echo esc_attr( $extension ); ?>-post-attachments epl-listing-attachments-list"
+					></ul>
 					<div class="epl-clearfix"></div>
 
 				<?php endif; ?>
 
 				<div class="update-nag">
-					<?php esc_html_e( 'Drag to reorder images and use the switch to remove images from the slider. Update the post to save changes.', 'easy-property-listings' ); ?>
+					<?php esc_html_e( 'Drag to reorder images and use the switch to hide an image. Update the listing to save changes.', 'easy-property-listings' ); ?>
 				</div>
 				<input 
 					type="button" 
