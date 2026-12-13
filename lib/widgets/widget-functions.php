@@ -364,6 +364,7 @@ function epl_get_price_meta_key( $post_type = 'property', $transaction = 'defaul
  * @return mixed|void
  * @since 2.2
  * @since 3.5.0 Status labels are coming from global filter epl_opts_property_status_filter.
+ * @since 3.6.2 Car Spaces also finds listings by open spaces, not only carports and garages.
  */
 function epl_search_widget_fields_frontend( $post_type = '', $property_status = '', $transaction_type = 'default' ) {
 
@@ -698,6 +699,11 @@ function epl_search_widget_fields_frontend( $post_type = '', $property_status = 
 						),
 						array(
 							'key'     => 'property_garage',
+							'type'    => 'numeric',
+							'compare' => '>=',
+						),
+						array(
+							'key'     => 'property_open_spaces',
 							'type'    => 'numeric',
 							'compare' => '>=',
 						),

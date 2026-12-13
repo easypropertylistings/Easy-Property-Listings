@@ -2,10 +2,10 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Easy Property Listings 3.6.1\n"
+"Project-Id-Version: Easy Property Listings 3.6.2\n"
 "Report-Msgid-Bugs-To: "
 "https://wordpress.org/support/plugin/easy-property-listings\n"
-"POT-Creation-Date: 2026-11-17 04:18:11+00:00\n"
+"POT-Creation-Date: 2026-12-13 17:12:51+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -28,7 +28,7 @@ msgstr ""
 "X-Poedit-SearchPathExcluded-6: README.md\n"
 "X-Generator: grunt-wp-i18n 1.0.3\n"
 
-#: lib/assets/assets.php:67
+#: lib/assets/assets.php:68
 #. Translators: %1$s: is Location Label, %2$ is the link start, and  %3$s is
 #. the link end.
 msgid ""
@@ -36,13 +36,13 @@ msgid ""
 "positioning. Refer to the %2$s codex %3$s for further details."
 msgstr ""
 
-#: lib/assets/assets.php:77
+#: lib/assets/assets.php:78
 msgid ""
 "Ensure you have set a Google Maps API Key from Dashboard > Easy Property "
 "Listings > Settings"
 msgstr ""
 
-#: lib/assets/assets.php:81
+#: lib/assets/assets.php:82
 msgid "Add Images"
 msgstr ""
 
@@ -366,41 +366,43 @@ msgstr ""
 msgid "Add to Slider"
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-images.php:512
+#: lib/includes/admin/class-epl-admin-images.php:555
 msgid "Attachment Thumbnail"
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-images.php:526
-msgid "Add images to the slider using add media button."
-msgstr ""
-
-#: lib/includes/admin/class-epl-admin-images.php:534
+#: lib/includes/admin/class-epl-admin-images.php:573
 msgid ""
-"Drag to reorder images and use the switch to remove images from the slider. "
-"Update the post to save changes."
+"No images yet. Upload images or pick them from the Media Library with the "
+"button below."
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:267
+#: lib/includes/admin/class-epl-admin-images.php:586
+msgid ""
+"Drag to reorder images and use the switch to hide an image. Update the "
+"listing to save changes."
+msgstr ""
+
+#: lib/includes/admin/class-epl-admin-messages.php:276
 msgid "WP All Import Pro"
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:267
+#: lib/includes/admin/class-epl-admin-messages.php:276
 msgid "WP All Import"
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:281
+#: lib/includes/admin/class-epl-admin-messages.php:290
 msgid "Easy Property Listings FeedSync Connector detected on this site"
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:282
+#: lib/includes/admin/class-epl-admin-messages.php:291
 msgid "Easy Property Listings FeedSync Connector detected"
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:285
+#: lib/includes/admin/class-epl-admin-messages.php:294
 msgid "Easy Property Listings Import add-on detected on this site"
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:286
+#: lib/includes/admin/class-epl-admin-messages.php:295
 msgid "Easy Property Listings Import add-on detected"
 msgstr ""
 
@@ -408,136 +410,136 @@ msgstr ""
 msgid "Easy Property Listings"
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:343
+#: lib/includes/admin/class-epl-admin-messages.php:352
 msgid "You do not have permission to dismiss this notice."
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:348
+#: lib/includes/admin/class-epl-admin-messages.php:357
 msgid "Invalid message."
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:373
+#: lib/includes/admin/class-epl-admin-messages.php:382
 msgid "Using legacy FeedSync? It retires on 5 December 2026."
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:417
+#: lib/includes/admin/class-epl-admin-messages.php:426
 msgid "Dismiss FeedSync message"
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:439
+#: lib/includes/admin/class-epl-admin-messages.php:449
 msgid "Listings taking hours to show up?"
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:440
+#: lib/includes/admin/class-epl-admin-messages.php:450
 msgid ""
 "Move to FeedSync. Your listings go live the second your CRM sends them. No "
 "imports, no schedule, nothing to manage."
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:444
-#: lib/includes/admin/class-epl-admin-messages.php:520
+#: lib/includes/admin/class-epl-admin-messages.php:454
+#: lib/includes/admin/class-epl-admin-messages.php:532
 msgid "Move to FeedSync →"
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:445
+#: lib/includes/admin/class-epl-admin-messages.php:455
 msgid "Built for real estate feeds · since 2011"
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:464
+#: lib/includes/admin/class-epl-admin-messages.php:475
 msgid "Slow site?"
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:465
+#: lib/includes/admin/class-epl-admin-messages.php:476
 msgid "Website slow when your imports run?"
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:465
+#: lib/includes/admin/class-epl-admin-messages.php:476
 msgid ""
 "Move to FeedSync and your CRM syncs straight to your site. No imports at "
 "all."
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:466
+#: lib/includes/admin/class-epl-admin-messages.php:477
 msgid "Move to FeedSync"
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:491
+#: lib/includes/admin/class-epl-admin-messages.php:503
 msgid "Legacy FeedSync"
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:493
+#: lib/includes/admin/class-epl-admin-messages.php:505
 msgid "Scheduled imports"
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:506
-#: lib/includes/admin/class-epl-admin-messages.php:558
+#: lib/includes/admin/class-epl-admin-messages.php:518
+#: lib/includes/admin/class-epl-admin-messages.php:570
 msgid "Sold this morning."
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:506
+#: lib/includes/admin/class-epl-admin-messages.php:518
 msgid "Still on your site tonight?"
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:510
+#: lib/includes/admin/class-epl-admin-messages.php:522
 msgid ""
 "only updates your website when its next import runs. FeedSync updates it "
 "the second your CRM changes something."
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:512
+#: lib/includes/admin/class-epl-admin-messages.php:524
 msgid ""
 "The FeedSync Service replaces legacy FeedSync and updates your website the "
 "second your CRM changes something. Nothing to host or maintain."
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:514
+#: lib/includes/admin/class-epl-admin-messages.php:526
 msgid ""
 "Scheduled imports only update your website when the next one runs. FeedSync "
 "updates it the second your CRM changes something."
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:524
+#: lib/includes/admin/class-epl-admin-messages.php:536
 msgid "Your site now"
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:526
+#: lib/includes/admin/class-epl-admin-messages.php:538
 msgid "being retired"
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:526
+#: lib/includes/admin/class-epl-admin-messages.php:538
 msgid "updates every few hours"
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:529
-#: lib/includes/admin/class-epl-admin-messages.php:565
+#: lib/includes/admin/class-epl-admin-messages.php:541
+#: lib/includes/admin/class-epl-admin-messages.php:577
 msgid "Your site on FeedSync"
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:529
-#: lib/includes/admin/class-epl-admin-messages.php:565
+#: lib/includes/admin/class-epl-admin-messages.php:541
+#: lib/includes/admin/class-epl-admin-messages.php:577
 msgid "direct from your CRM"
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:531
-#: lib/includes/admin/class-epl-admin-messages.php:567
+#: lib/includes/admin/class-epl-admin-messages.php:543
+#: lib/includes/admin/class-epl-admin-messages.php:579
 msgid "updates instantly"
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:557
+#: lib/includes/admin/class-epl-admin-messages.php:569
 msgid "Active on this site"
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:558
+#: lib/includes/admin/class-epl-admin-messages.php:570
 msgid "Gone from your site this second."
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:559
+#: lib/includes/admin/class-epl-admin-messages.php:571
 msgid ""
 "This site is on FeedSync: your CRM's changes reach your website the moment "
 "they're made."
 msgstr ""
 
-#: lib/includes/admin/class-epl-admin-messages.php:561
+#: lib/includes/admin/class-epl-admin-messages.php:573
 msgid "Open FeedSync →"
 msgstr ""
 
@@ -772,7 +774,7 @@ msgstr ""
 #: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-features.php:103
 #: lib/page-builders/elementor/widgets/elements/class-epl-elementor-staff-listings.php:110
 #: lib/widgets/class-epl-widget-recent-property.php:282
-#: lib/widgets/widget-functions.php:36 lib/widgets/widget-functions.php:1507
+#: lib/widgets/widget-functions.php:36 lib/widgets/widget-functions.php:1513
 msgid "Title"
 msgstr ""
 
@@ -786,7 +788,7 @@ msgstr ""
 #: lib/post-types/post-type-property.php:103
 #: lib/post-types/post-type-rental.php:103
 #: lib/post-types/post-type-rural.php:104 lib/widgets/widget-functions.php:65
-#: lib/widgets/widget-functions.php:72 lib/widgets/widget-functions.php:387
+#: lib/widgets/widget-functions.php:72 lib/widgets/widget-functions.php:388
 msgid "Status"
 msgstr ""
 
@@ -839,7 +841,7 @@ msgstr ""
 #: lib/includes/admin/contacts/contacts.php:604
 #: lib/meta-boxes/meta-box-init.php:906
 #: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-address.php:362
-#: lib/widgets/widget-functions.php:127 lib/widgets/widget-functions.php:467
+#: lib/widgets/widget-functions.php:127 lib/widgets/widget-functions.php:468
 msgid "Country"
 msgstr ""
 
@@ -919,23 +921,23 @@ msgid "Contact Name"
 msgstr ""
 
 #: lib/includes/admin/contacts/contacts.php:239
-#: lib/widgets/widget-functions.php:1400 lib/widgets/widget-functions.php:1518
+#: lib/widgets/widget-functions.php:1406 lib/widgets/widget-functions.php:1524
 msgid "First Name"
 msgstr ""
 
 #: lib/includes/admin/contacts/contacts.php:246
-#: lib/widgets/widget-functions.php:1407 lib/widgets/widget-functions.php:1524
+#: lib/widgets/widget-functions.php:1413 lib/widgets/widget-functions.php:1530
 msgid "Last Name"
 msgstr ""
 
 #: lib/includes/admin/contacts/contacts.php:253
-#: lib/widgets/widget-functions.php:1414
+#: lib/widgets/widget-functions.php:1420
 msgid "Email *"
 msgstr ""
 
 #: lib/includes/admin/contacts/contacts.php:260
 #: lib/includes/admin/contacts/contacts.php:462
-#: lib/widgets/widget-functions.php:1421 lib/widgets/widget-functions.php:1536
+#: lib/widgets/widget-functions.php:1427 lib/widgets/widget-functions.php:1542
 msgid "Phone"
 msgstr ""
 
@@ -961,7 +963,7 @@ msgstr ""
 
 #: lib/includes/admin/contacts/contacts.php:471
 #: lib/includes/class-epl-author.php:318 lib/includes/class-epl-contact.php:746
-#: lib/widgets/widget-functions.php:1530
+#: lib/widgets/widget-functions.php:1536
 msgid "Email"
 msgstr ""
 
@@ -1655,7 +1657,7 @@ msgstr ""
 #: lib/includes/admin/menus/class-epl-welcome.php:411
 #: lib/includes/functions.php:280 lib/includes/functions.php:1423
 #: lib/includes/functions.php:1425 lib/includes/install.php:57
-#: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:599
+#: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:598
 #: lib/post-types/post-type-land.php:38 lib/post-types/post-type-land.php:39
 #: lib/post-types/post-type-land.php:40 lib/updates/epl-1.3.1.php:18
 msgid "Land"
@@ -2872,7 +2874,7 @@ msgstr ""
 #: lib/meta-boxes/meta-box-init.php:284
 #: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:172
 #: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:256
-#: lib/widgets/widget-functions.php:642
+#: lib/widgets/widget-functions.php:643
 msgid "Bathrooms"
 msgstr ""
 
@@ -2884,87 +2886,87 @@ msgstr ""
 #: lib/meta-boxes/meta-box-init.php:326
 #: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:176
 #: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:260
-#: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:612
-#: lib/widgets/widget-functions.php:177 lib/widgets/widget-functions.php:661
+#: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:611
+#: lib/widgets/widget-functions.php:177 lib/widgets/widget-functions.php:662
 msgid "Rooms"
 msgstr ""
 
-#: lib/includes/class-epl-property-meta.php:1703
+#: lib/includes/class-epl-property-meta.php:1730
 msgid "Parking Spaces"
 msgstr ""
 
-#: lib/includes/class-epl-property-meta.php:1759
+#: lib/includes/class-epl-property-meta.php:1786
 msgid "garage"
 msgstr ""
 
-#: lib/includes/class-epl-property-meta.php:1811
+#: lib/includes/class-epl-property-meta.php:1838
 msgid "carport"
 msgstr ""
 
-#: lib/includes/class-epl-property-meta.php:1862
+#: lib/includes/class-epl-property-meta.php:1889
 #: lib/meta-boxes/meta-box-init.php:361
 #: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:178
 #: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:262
-#: lib/widgets/widget-functions.php:830
+#: lib/widgets/widget-functions.php:836
 msgid "Air Conditioning"
 msgstr ""
 
-#: lib/includes/class-epl-property-meta.php:1923
+#: lib/includes/class-epl-property-meta.php:1950
 #: lib/meta-boxes/meta-box-init.php:352
 #: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:177
 #: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:261
-#: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:618
-#: lib/widgets/widget-functions.php:845
+#: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:617
+#: lib/widgets/widget-functions.php:851
 msgid "Pool"
 msgstr ""
 
-#: lib/includes/class-epl-property-meta.php:1984
+#: lib/includes/class-epl-property-meta.php:2011
 msgid "Alarm System"
 msgstr ""
 
-#: lib/includes/class-epl-property-meta.php:2040
-#: lib/includes/class-epl-property-meta.php:2112
-#: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:644
+#: lib/includes/class-epl-property-meta.php:2067
+#: lib/includes/class-epl-property-meta.php:2139
+#: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:643
 #: lib/post-types/post-types.php:384
 msgid "m&#178;"
 msgstr ""
 
-#: lib/includes/class-epl-property-meta.php:2053
-#: lib/includes/class-epl-property-meta.php:2065
+#: lib/includes/class-epl-property-meta.php:2080
+#: lib/includes/class-epl-property-meta.php:2092
 msgid "Land is"
 msgstr ""
 
-#: lib/includes/class-epl-property-meta.php:2125
-#: lib/includes/class-epl-property-meta.php:2137
+#: lib/includes/class-epl-property-meta.php:2152
+#: lib/includes/class-epl-property-meta.php:2164
 msgid "Floor Area is"
 msgstr ""
 
-#: lib/includes/class-epl-property-meta.php:2185
+#: lib/includes/class-epl-property-meta.php:2212
 #: lib/meta-boxes/meta-box-init.php:428 lib/meta-boxes/meta-box-init.php:785
 msgid "Energy Rating"
 msgstr ""
 
-#: lib/includes/class-epl-property-meta.php:2233
+#: lib/includes/class-epl-property-meta.php:2260
 #: lib/meta-boxes/meta-box-init.php:342
 msgid "New Construction"
 msgstr ""
 
-#: lib/includes/class-epl-property-meta.php:2276
+#: lib/includes/class-epl-property-meta.php:2303
 #: lib/meta-boxes/meta-box-init.php:1136
 msgid "Holiday Rental"
 msgstr ""
 
-#: lib/includes/class-epl-property-meta.php:2329
+#: lib/includes/class-epl-property-meta.php:2356
 #: lib/meta-boxes/meta-box-init.php:1127
 msgid "Furnished"
 msgstr ""
 
-#: lib/includes/class-epl-property-meta.php:2378
+#: lib/includes/class-epl-property-meta.php:2405
 #: lib/meta-boxes/meta-box-init.php:379
 msgid "Pet Friendly"
 msgstr ""
 
-#: lib/includes/class-epl-property-meta.php:2427
+#: lib/includes/class-epl-property-meta.php:2454
 #: lib/post-types/post-type-business.php:97
 #: lib/post-types/post-type-commercial-land.php:97
 #: lib/post-types/post-type-commercial.php:97
@@ -3879,8 +3881,8 @@ msgstr ""
 #: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:108
 #: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:120
 #: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:211
-#: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:617
-#: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:623
+#: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:616
+#: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:622
 #: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-image.php:110
 #: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-image.php:133
 #: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-image.php:175
@@ -4153,28 +4155,28 @@ msgstr ""
 msgid "Buy or Lease"
 msgstr ""
 
-#: lib/includes/functions.php:3126 lib/widgets/widget-functions.php:760
-#: lib/widgets/widget-functions.php:815
+#: lib/includes/functions.php:3126 lib/widgets/widget-functions.php:766
+#: lib/widgets/widget-functions.php:821
 msgid "Square"
 msgstr ""
 
-#: lib/includes/functions.php:3127 lib/widgets/widget-functions.php:761
-#: lib/widgets/widget-functions.php:816
+#: lib/includes/functions.php:3127 lib/widgets/widget-functions.php:767
+#: lib/widgets/widget-functions.php:822
 msgid "Square Meter"
 msgstr ""
 
-#: lib/includes/functions.php:3128 lib/widgets/widget-functions.php:762
-#: lib/widgets/widget-functions.php:817
+#: lib/includes/functions.php:3128 lib/widgets/widget-functions.php:768
+#: lib/widgets/widget-functions.php:823
 msgid "Acre"
 msgstr ""
 
-#: lib/includes/functions.php:3129 lib/widgets/widget-functions.php:763
-#: lib/widgets/widget-functions.php:818
+#: lib/includes/functions.php:3129 lib/widgets/widget-functions.php:769
+#: lib/widgets/widget-functions.php:824
 msgid "Hectare"
 msgstr ""
 
-#: lib/includes/functions.php:3130 lib/widgets/widget-functions.php:764
-#: lib/widgets/widget-functions.php:819
+#: lib/includes/functions.php:3130 lib/widgets/widget-functions.php:770
+#: lib/widgets/widget-functions.php:825
 msgid "Square Feet"
 msgstr ""
 
@@ -4230,7 +4232,7 @@ msgstr ""
 msgid "Rent"
 msgstr ""
 
-#: lib/includes/options-global.php:72
+#: lib/includes/options-global.php:73
 msgid "Medium 600x400 hard Crop"
 msgstr ""
 
@@ -4544,11 +4546,11 @@ msgstr ""
 msgid "Unique ID"
 msgstr ""
 
-#: lib/meta-boxes/meta-box-init.php:164 lib/widgets/widget-functions.php:478
+#: lib/meta-boxes/meta-box-init.php:164 lib/widgets/widget-functions.php:479
 msgid "House Category"
 msgstr ""
 
-#: lib/meta-boxes/meta-box-init.php:172 lib/widgets/widget-functions.php:490
+#: lib/meta-boxes/meta-box-init.php:172 lib/widgets/widget-functions.php:491
 msgid "Rural Category"
 msgstr ""
 
@@ -4577,7 +4579,7 @@ msgstr ""
 msgid "Commercial Listing Type"
 msgstr ""
 
-#: lib/meta-boxes/meta-box-init.php:226 lib/widgets/widget-functions.php:514
+#: lib/meta-boxes/meta-box-init.php:226 lib/widgets/widget-functions.php:515
 msgid "Commercial Category"
 msgstr ""
 
@@ -4783,7 +4785,7 @@ msgstr ""
 msgid "Split System Heating"
 msgstr ""
 
-#: lib/meta-boxes/meta-box-init.php:792 lib/widgets/widget-functions.php:502
+#: lib/meta-boxes/meta-box-init.php:792 lib/widgets/widget-functions.php:503
 msgid "Land Category"
 msgstr ""
 
@@ -4977,7 +4979,7 @@ msgstr ""
 msgid "Zone"
 msgstr ""
 
-#: lib/meta-boxes/meta-box-init.php:1371 lib/widgets/widget-functions.php:680
+#: lib/meta-boxes/meta-box-init.php:1371 lib/widgets/widget-functions.php:681
 msgid "Car Spaces"
 msgstr ""
 
@@ -5221,7 +5223,7 @@ msgstr ""
 #: lib/page-builders/elementor/widgets/archive/class-epl-elementor-listing-advanced.php:112
 #: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-features.php:105
 #: lib/taxonomies/tax-features.php:37 lib/widgets/widget-functions.php:205
-#: lib/widgets/widget-functions.php:711
+#: lib/widgets/widget-functions.php:717
 msgid "Features"
 msgstr ""
 
@@ -6424,7 +6426,7 @@ msgstr ""
 
 #: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:173
 #: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:257
-#: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:591
+#: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:590
 msgid "Parking"
 msgstr ""
 
@@ -6479,29 +6481,29 @@ msgstr ""
 msgid "Property Icons - No listings found."
 msgstr ""
 
-#: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:579
+#: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:580
 #: lib/post-types/post-types.php:358
 msgid "Beds"
 msgstr ""
 
-#: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:584
+#: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:585
 #: lib/post-types/post-types.php:359
 msgid "Baths"
 msgstr ""
 
-#: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:607
+#: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:606
 msgid "Building"
 msgstr ""
 
-#: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:624
+#: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:623
 msgid "A/C"
 msgstr ""
 
-#: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:646
+#: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:645
 msgid "acres"
 msgstr ""
 
-#: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:646
+#: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-icons.php:645
 msgid "acre"
 msgstr ""
 
@@ -7686,7 +7688,7 @@ msgstr ""
 
 #: lib/templates/content/content-listing-single-compatibility.php:53
 #: lib/templates/content/content-listing-single.php:80
-#: lib/widgets/widget-functions.php:1513
+#: lib/widgets/widget-functions.php:1519
 msgid "Description"
 msgstr ""
 
@@ -8025,107 +8027,107 @@ msgstr ""
 msgid "Leave empty to generate it automatically"
 msgstr ""
 
-#: lib/widgets/widget-functions.php:228 lib/widgets/widget-functions.php:1562
+#: lib/widgets/widget-functions.php:228 lib/widgets/widget-functions.php:1568
 msgid "Submit Label"
 msgstr ""
 
-#: lib/widgets/widget-functions.php:400
+#: lib/widgets/widget-functions.php:401
 msgid "Search by Property ID"
 msgstr ""
 
-#: lib/widgets/widget-functions.php:401
+#: lib/widgets/widget-functions.php:402
 msgid "Search ID"
 msgstr ""
 
-#: lib/widgets/widget-functions.php:413
+#: lib/widgets/widget-functions.php:414
 msgid "Search by Address"
 msgstr ""
 
-#: lib/widgets/widget-functions.php:414
+#: lib/widgets/widget-functions.php:415
 msgid "Search Address"
 msgstr ""
 
-#: lib/widgets/widget-functions.php:526
+#: lib/widgets/widget-functions.php:527
 msgid "Business Category"
 msgstr ""
 
-#: lib/widgets/widget-functions.php:538
+#: lib/widgets/widget-functions.php:539
 msgid "Search Price From"
 msgstr ""
 
-#: lib/widgets/widget-functions.php:554
+#: lib/widgets/widget-functions.php:555
 msgid "Search Price To"
 msgstr ""
 
-#: lib/widgets/widget-functions.php:570
+#: lib/widgets/widget-functions.php:571
 msgid "Price From"
 msgstr ""
 
-#: lib/widgets/widget-functions.php:586
+#: lib/widgets/widget-functions.php:587
 msgid "Price To"
 msgstr ""
 
-#: lib/widgets/widget-functions.php:602
+#: lib/widgets/widget-functions.php:603
 msgid "Bedrooms Min"
 msgstr ""
 
-#: lib/widgets/widget-functions.php:622
+#: lib/widgets/widget-functions.php:623
 msgid "Bedrooms Max"
 msgstr ""
 
-#: lib/widgets/widget-functions.php:722
+#: lib/widgets/widget-functions.php:728
 msgid "Land Min"
 msgstr ""
 
-#: lib/widgets/widget-functions.php:731 lib/widgets/widget-functions.php:776
+#: lib/widgets/widget-functions.php:737 lib/widgets/widget-functions.php:782
 msgid "Min"
 msgstr ""
 
-#: lib/widgets/widget-functions.php:738
+#: lib/widgets/widget-functions.php:744
 msgid "Land Max"
 msgstr ""
 
-#: lib/widgets/widget-functions.php:740 lib/widgets/widget-functions.php:794
+#: lib/widgets/widget-functions.php:746 lib/widgets/widget-functions.php:800
 msgid "Max"
 msgstr ""
 
-#: lib/widgets/widget-functions.php:753 lib/widgets/widget-functions.php:808
+#: lib/widgets/widget-functions.php:759 lib/widgets/widget-functions.php:814
 msgid "Area Unit"
 msgstr ""
 
-#: lib/widgets/widget-functions.php:775
+#: lib/widgets/widget-functions.php:781
 msgid "Building Min"
 msgstr ""
 
-#: lib/widgets/widget-functions.php:792
+#: lib/widgets/widget-functions.php:798
 msgid "Building Max"
 msgstr ""
 
-#: lib/widgets/widget-functions.php:859
+#: lib/widgets/widget-functions.php:865
 msgid "Security"
 msgstr ""
 
-#: lib/widgets/widget-functions.php:1428 lib/widgets/widget-functions.php:1543
+#: lib/widgets/widget-functions.php:1434 lib/widgets/widget-functions.php:1549
 msgid "Subject"
 msgstr ""
 
-#: lib/widgets/widget-functions.php:1435 lib/widgets/widget-functions.php:1549
+#: lib/widgets/widget-functions.php:1441 lib/widgets/widget-functions.php:1555
 msgid "Message"
 msgstr ""
 
-#: lib/widgets/widget-functions.php:1459 lib/widgets/widget-functions.php:1564
+#: lib/widgets/widget-functions.php:1465 lib/widgets/widget-functions.php:1570
 msgid "Submit"
 msgstr ""
 
-#: lib/widgets/widget-functions.php:1509
+#: lib/widgets/widget-functions.php:1515
 msgid "Contact Form"
 msgstr ""
 
-#: lib/widgets/widget-functions.php:1555
+#: lib/widgets/widget-functions.php:1561
 msgid "Anti Spam"
 msgstr ""
 
-#: lib/widgets/widget-functions.php:1609
+#: lib/widgets/widget-functions.php:1615
 msgid "Price Search"
 msgstr ""
 

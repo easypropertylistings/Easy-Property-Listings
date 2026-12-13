@@ -41,6 +41,14 @@ There are various ways you can contribute:
 = 3.6.2 November 17, 2026 =
 
 -   Tweak: The code reference at [docs.easypropertylistings.com.au](https://docs.easypropertylistings.com.au/) is now built with ApiGen 7. It covers the Elementor widgets and every action and filter hook, shows the version each function was added or changed in, and old links still work.
+-   Security: Listing search now cleans every search value it receives, including ones read straight from the web address. Thanks Peter Wilfahrt.
+-   Tweak: The FeedSync message in the dashboard now links to a page that explains moving from legacy FeedSync, whose support ended on 5 December: the steps, and the plans.
+-   Fix: The Google map on a single listing could stay blank ("google.maps.Geocoder is not a constructor"). It now waits for Google Maps to finish loading, and draws each map once.
+-   Tweak: Google Maps loads the weekly version. Version 3.55 is retired.
+-   Fix: Editing a listing that has no coordinates looks up the listing's own address. Before, the map was centred on Australia and the centre of Australia was written into Coordinates, so pressing Update saved the wrong location.
+-   Fix: Gallery, Carousel and Slider image boxes: the Add button opens the whole Media Library (before, only images uploaded to the listing showed, and choosing All media items changed nothing), images picked from it are added, including older images without the admin preview size. Images that aren't attached to anything are attached to the listing when you update it; images attached to another listing stay there and are used by ID. A listing with no images shows new images straight away, the delete button works on them, an image picked twice is listed once, the notices no longer say "slider" in every box, and images show as WordPress thumbnails instead of full size.
+-   Fix: Open car spaces are counted in a listing's parking total, so a listing with only open spaces shows its parking icon. Elementor's parking icon uses the same total, and the Car Spaces search finds listings by open spaces too. If you added the code library snippet that counted open spaces, it is ignored now, so they aren't counted twice; you can remove it.
+-   Tweak: Tested up to WordPress 7.2.
 
 = 3.6.1 November 17, 2026 =
 

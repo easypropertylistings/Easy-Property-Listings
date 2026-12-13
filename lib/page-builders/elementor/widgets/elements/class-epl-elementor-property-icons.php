@@ -566,6 +566,7 @@ class EPL_Elementor_Property_Icons extends \Elementor\Widget_Base {
 	 * @param string            $type     Icon type.
 	 * @return array Array with 'value' and 'label' keys.
 	 * @since 3.6.0 New: Elementor widgets (beta).
+	 * @since 3.6.2 Parking counts open spaces, the same total as the listing icons.
 	 */
 	private function get_icon_data( $property, $type ) {
 		$data = array(
@@ -585,9 +586,7 @@ class EPL_Elementor_Property_Icons extends \Elementor\Widget_Base {
 				break;
 
 			case 'parking':
-				$garage  = intval( $property->get_property_meta( 'property_garage' ) );
-				$carport = intval( $property->get_property_meta( 'property_carport' ) );
-				$data['value'] = $garage + $carport;
+				$data['value'] = $property->get_parking_spaces_total();
 				$data['label'] = esc_html__( 'Parking', 'easy-property-listings' );
 				break;
 

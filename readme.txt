@@ -6,7 +6,7 @@ Donate link: https://easypropertylistings.com.au/support-the-site/
 Tags: real estate, property, listings, rental, reports
 Requires PHP: 7.4
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Stable Tag: 3.6.2
 License: GPLv2 or later
 
