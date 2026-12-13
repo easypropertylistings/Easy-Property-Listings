@@ -369,6 +369,7 @@ if ( ! class_exists( 'EPL_Admin_Images' ) ) :
 		 * @since 3.5.18 Array search improvements and better checks for attachments.
 		 * @since 3.5.24 Support for getting original image order.
 		 * @since 3.6.2 A listing with no images gets the same list markup, so images added before the first save appear. Notices no longer say "slider" in every gallery box.
+		 * @since 3.6.2 Images show at WordPress's thumbnail size (filter epl_admin_images_thumbnail_size), not the add-on's admin image size, which fell back to the full image.
 		 */
 		public function epl_images_management_callback( $post ) {
 
@@ -519,9 +520,11 @@ if ( ! class_exists( 'EPL_Admin_Images' ) ) :
 								$checked = in_array( $attachment->ID, $enabled, true ) ? 'checked=checked' : '';
 							}
 
-							// Get thumbnail details.
-							$thumb_size = epl_get_option( $prefix . 'admin_image_size', 'admin-list-thumb' );
-							$thumb      = wp_get_attachment_image_src( $attachment->ID, $thumb_size );
+							// WordPress's thumbnail size. The add-ons' "Admin image size" (admin-list-thumb by
+							// default) is missing on images uploaded before it existed, and WordPress then
+							// returns the full image, which filled the box with full-size photos.
+							$thumb     = wp_get_attachment_image_src( $attachment->ID, apply_filters( 'epl_admin_images_thumbnail_size', 'thumbnail', $extension ) );
+							$thumb_url = $thumb ? $thumb[0] : '';
 							?>
 
 							<li data-id="<?php echo esc_attr( $attachment->ID ); ?>"  class="ui-state-default epl-listing-attachments-list-item <?php echo esc_attr( $prefix ); ?>admin_thumb">
@@ -549,7 +552,7 @@ if ( ! class_exists( 'EPL_Admin_Images' ) ) :
 									</a>
 								</div>
 
-								<img src="<?php echo esc_url( $thumb[0] ); ?>" alt="<?php esc_attr_e( 'Attachment Thumbnail', 'easy-property-listings' ); ?>" />
+								<img src="<?php echo esc_url( $thumb_url ); ?>" alt="<?php esc_attr_e( 'Attachment Thumbnail', 'easy-property-listings' ); ?>" />
 							</li>
 						<?php endforeach; ?>
 
