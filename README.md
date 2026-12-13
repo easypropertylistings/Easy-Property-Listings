@@ -45,6 +45,7 @@ There are various ways you can contribute:
 -   Tweak: The FeedSync message in the dashboard now links to a page that explains moving from legacy FeedSync: what happens after 5 December, the steps, and the plans.
 -   Fix: The Google map on a single listing could stay blank ("google.maps.Geocoder is not a constructor"). It now waits for Google Maps to finish loading, and draws each map once.
 -   Tweak: Google Maps loads the weekly version. Version 3.55 is retired.
+-   Fix: Editing a listing that has no coordinates looks up the listing's own address. Before, the map was centred on Australia and the centre of Australia was written into Coordinates, so pressing Update saved the wrong location.
 
 = 3.6.1 November 17, 2026 =
 
