@@ -2658,6 +2658,7 @@ input.epl-radio-switch-input--yes-no:checked + label::after {
 .epl-listing-attachments-list-item {
     margin: 5px;
     position: relative;
+    z-index: 0; /* Keeps the switch's z-index inside its image, so the image being dragged covers the others' switches. @since 3.6.2 */
     box-shadow: 0 0 2px #ccc;
     padding: 5px;
 }
