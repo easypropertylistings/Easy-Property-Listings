@@ -38,6 +38,10 @@ There are various ways you can contribute:
 
 ## Change Log
 
+= 3.6.3 December 16, 2026 =
+
+-   Fix: The Edit Listing map reads coordinates saved without a space after the comma, as FeedSync saves them. Before, it looked up the listing's address instead and put that location in Coordinates, so pressing Update replaced the saved ones. On a Google key without the Geocoding API the map stayed blank.
+
 = 3.6.2 December 14, 2026 =
 
 -   Tweak: The code reference at [docs.easypropertylistings.com.au](https://docs.easypropertylistings.com.au/) is now built with ApiGen 7. It covers the Elementor widgets and every action and filter hook, shows the version each function was added or changed in, and old links still work.
