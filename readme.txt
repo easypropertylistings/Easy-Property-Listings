@@ -7,7 +7,7 @@ Tags: real estate, property, listings, rental, reports
 Requires PHP: 7.4
 Requires at least: 6.0
 Tested up to: 7.2
-Stable Tag: 3.6.3
+Stable Tag: 3.6.4
 License: GPLv2 or later
 
 Fast. Flexible. Forward-thinking solution for real estate agents using WordPress. Built for scale, listing management and works with any theme.
@@ -440,6 +440,9 @@ Please report security issues privately by email to support@easypropertylistings
 Discover [What's New](https://easypropertylistings.com.au/whats-new/?utm_source=readme&utm_medium=whats_new_tab&utm_content=new&utm_campaign=epl_whats_new) with [Easy Property Listings](https://easypropertylistings.com.au/?utm_source=readme&utm_medium=whats_new_tab&utm_content=home&utm_campaign=link_home). The [change log](https://easypropertylistings.com.au/change-log/?utm_source=readme&utm_medium=change_log_tab&utm_content=changes&utm_campaign=epl_change_log) can now be found [here at Easy Property Listings](https://easypropertylistings.com.au/change-log/?utm_source=readme&utm_medium=change_log_tab&utm_content=changes&utm_campaign=epl_change_log).
 
 == Upgrade Notice ==
+
+= 3.6.4 =
+Fixes author (agent) pages that showed only blog posts, or nothing, instead of the agent's listings. It can happen on sites using Elementor or the WP All Import add-on. Recommended if your site has agent pages.
 
 = 3.6.3 =
 Fixes the Edit Listing map replacing coordinates saved by FeedSync with the location of the street address when you press Update. Recommended for sites on 3.6.2 that use FeedSync.
