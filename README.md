@@ -38,7 +38,7 @@ There are various ways you can contribute:
 
 ## Change Log
 
-= 3.6.4 =
+= 3.6.4 December 19, 2026 =
 
 -   Fix: Author pages list the agent's listings again when another plugin queries posts before WordPress loads the page. Elementor and the WP All Import add-on both do, and the author page then showed blog posts only, or "Nothing Found".
 
