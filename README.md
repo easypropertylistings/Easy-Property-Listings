@@ -38,6 +38,10 @@ There are various ways you can contribute:
 
 ## Change Log
 
+= 3.6.4 =
+
+-   Fix: Author pages list the agent's listings again when another plugin queries posts before WordPress loads the page. Elementor and the WP All Import add-on both do, and the author page then showed blog posts only, or "Nothing Found".
+
 = 3.6.3 December 16, 2026 =
 
 -   Fix: The Edit Listing map reads coordinates saved without a space after the comma, as FeedSync saves them. Before, it looked up the listing's address instead and put that location in Coordinates, so pressing Update replaced the saved ones. On a Google key without the Geocoding API the map stayed blank.

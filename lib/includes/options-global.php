@@ -77,34 +77,46 @@ function epl_image_size_names_choose( $epl_sizes ) {
 add_filter( 'image_size_names_choose', 'epl_image_size_names_choose' );
 
 /**
+ * Is this the main query of an author page (or its feed) on the front end?
+ *
+ * Widgets, menus and plugins can query posts by author too, and the admin lists can be filtered by author.
+ * None of those are the author page.
+ *
+ * @param WP_Query $query WP Query object.
+ *
+ * @return bool
+ * @since 3.6.4
+ */
+function epl_is_author_archive_query( $query ) {
+	return ! is_admin() && $query->is_main_query() && $query->is_author();
+}
+
+/**
  * Add Custom Post Types to Author Archives
  *
- * @param array $query WP Query object.
+ * @param WP_Query $query WP Query object.
  * @since 1.0
+ * @since 3.6.4 Waits for the author page's own query. It used to run on the first query of any kind and then remove itself, so a query made earlier by another plugin (Elementor, the WP All Import add-on) left the author page without its listings.
  */
 function epl_property_author_archives( $query ) {
 	// Add 'Rentals' post type to author archives.
-	if ( $query->is_author ) {
+	if ( epl_is_author_archive_query( $query ) ) {
 		$query->set( 'post_type', array( 'directory', 'rental', 'testimonial', 'property', 'post' ) );
 	}
-
-	// Remove the action after it's run.
-	remove_action( 'pre_get_posts', 'epl_property_author_archives' );
 }
 add_action( 'pre_get_posts', 'epl_property_author_archives' );
 
 /**
  * Add Custom Post Types to Author Archive Page
  *
- * @param array $query WP Query object.
+ * @param WP_Query $query WP Query object.
  * @since 1.0
+ * @since 3.6.4 Waits for the author page's own query, like epl_property_author_archives().
  */
 function epl_custom_post_author_archive( $query ) {
-	if ( $query->is_author ) {
+	if ( epl_is_author_archive_query( $query ) ) {
 		$query->set( 'post_type', array( 'property', 'rental', 'testimonial', 'post', 'commercial', 'land' ) );
 	}
-
-	remove_action( 'pre_get_posts', 'epl_custom_post_author_archive' );
 }
 add_action( 'pre_get_posts', 'epl_custom_post_author_archive' );
 
