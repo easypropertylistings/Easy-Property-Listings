@@ -2505,6 +2505,36 @@ function epl_create_ical_file( $start = '', $end = '', $name = '', $description 
 }
 
 /**
+ * The address for a listing's calendar file: only what the listing shows on the page.
+ *
+ * The street address is left out when the listing hides it, and the suburb follows the same rule as the
+ * listing page (show_street_address() and show_suburb()).
+ *
+ * @since 3.6.5
+ *
+ * @param WP_Post $post The listing.
+ *
+ * @return string Like "7/42 Smith Street Fitzroy, VIC 3065", or "Fitzroy, VIC 3065" when the street address is hidden.
+ */
+function epl_get_ical_location( $post ) {
+	$listing = new EPL_Property_Meta( $post );
+
+	$street = '';
+	if ( $listing->show_street_address() ) {
+		$sub_number = $listing->get_property_meta( 'property_address_sub_number' );
+		$street     = ( empty( $sub_number ) ? '' : $sub_number . '/' )
+			. $listing->get_property_meta( 'property_address_street_number' ) . ' '
+			. $listing->get_property_meta( 'property_address_street' );
+	}
+
+	$suburb = $listing->show_suburb() ? $listing->get_property_meta( 'property_address_suburb' ) : '';
+	$place  = trim( trim( $street ) . ' ' . $suburb );
+	$region = trim( $listing->get_property_meta( 'property_address_state' ) . ' ' . $listing->get_property_meta( 'property_address_postal_code' ) );
+
+	return implode( ', ', array_filter( array( $place, $region ) ) );
+}
+
+/**
  * Output iCal clickable dates. Use the epl_ical_args filter to alter the labels.
  *
  * @since 2.0
@@ -2512,6 +2542,7 @@ function epl_create_ical_file( $start = '', $end = '', $name = '', $description 
  * @since 3.5.16 Triple equals for auction value.
  * @since 3.5.20 ical access issue.
  * @since 3.5.21 Added signed token validation for iCal download requests and introduced filterable iCal event description. iCal description now uses the excerpt instead of full content.
+ * @since 3.6.5 The location follows the listing's address display settings (epl_get_ical_location()).
  */
 function epl_process_event_cal_request() {
 	global $epl_settings;
@@ -2590,16 +2621,7 @@ function epl_process_event_cal_request() {
 		$subject = __( 'Auction', 'easy-property-listings' ) . ' - ' . get_post_meta( $post_id, 'property_heading', true );
 	}
 
-	$address      = '';
-	$prop_sub_num = get_post_meta( $post_id, 'property_address_sub_number', true );
-	if ( ! empty( $prop_sub_num ) ) {
-		$address .= get_post_meta( $post_id, 'property_address_sub_number', true ) . '/';
-	}
-	$address .= get_post_meta( $post_id, 'property_address_street_number', true ) . ' ';
-	$address .= get_post_meta( $post_id, 'property_address_street', true ) . ' ';
-	$address .= get_post_meta( $post_id, 'property_address_suburb', true ) . ', ';
-	$address .= get_post_meta( $post_id, 'property_address_state', true ) . ' ';
-	$address .= get_post_meta( $post_id, 'property_address_postal_code', true );
+	$address = epl_get_ical_location( $post );
 
 	$description = wp_strip_all_tags( get_the_excerpt( $post ) );
 	$description = apply_filters( 'epl_ical_description', $description, $post_id, $post, $item );
