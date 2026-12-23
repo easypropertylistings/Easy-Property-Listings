@@ -40,7 +40,7 @@ There are various ways you can contribute:
 
 = 3.6.5 December 23, 2026 =
 
--   Security: General security improvements.
+-   Security: General security improvements. Thanks @kta1kri.
 
 = 3.6.4 December 19, 2026 =
 
