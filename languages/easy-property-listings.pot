@@ -2,10 +2,10 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Easy Property Listings 3.6.5\n"
+"Project-Id-Version: Easy Property Listings 3.6.6\n"
 "Report-Msgid-Bugs-To: "
 "https://wordpress.org/support/plugin/easy-property-listings\n"
-"POT-Creation-Date: 2026-12-23 03:51:56+00:00\n"
+"POT-Creation-Date: 2026-12-23 12:22:29+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -950,6 +950,7 @@ msgid "Create"
 msgstr ""
 
 #: lib/includes/admin/contacts/contacts.php:366
+#: lib/includes/template-functions.php:3611
 msgid "You do not have permission to see this page."
 msgstr ""
 
@@ -2616,7 +2617,7 @@ msgid "Admin Note"
 msgstr ""
 
 #: lib/includes/class-epl-contact.php:747
-#: lib/includes/template-functions.php:3577
+#: lib/includes/template-functions.php:3666
 #: lib/shortcodes/class-epl-listing-elements.php:76
 msgid "Listing"
 msgstr ""
@@ -2829,8 +2830,8 @@ msgstr ""
 #: lib/includes/class-epl-property-meta.php:1238
 #: lib/includes/class-epl-property-meta.php:1437
 #: lib/includes/functions.php:3001 lib/includes/functions.php:3068
-#: lib/includes/template-functions.php:4158
-#: lib/includes/template-functions.php:4190
+#: lib/includes/template-functions.php:4247
+#: lib/includes/template-functions.php:4279
 #: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-status.php:88
 #: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-status.php:90
 msgid "For Sale"
@@ -2848,8 +2849,8 @@ msgstr ""
 #: lib/includes/class-epl-property-meta.php:1282
 #: lib/includes/class-epl-property-meta.php:1446
 #: lib/includes/class-epl-property-meta.php:1448
-#: lib/includes/template-functions.php:4138
-#: lib/includes/template-functions.php:4201
+#: lib/includes/template-functions.php:4227
+#: lib/includes/template-functions.php:4290
 #: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-status.php:89
 #: lib/page-builders/elementor/widgets/elements/class-epl-elementor-property-status.php:91
 msgid "For Lease"
@@ -4369,63 +4370,63 @@ msgstr ""
 msgid "There is no excerpt because this is a protected post."
 msgstr ""
 
-#: lib/includes/template-functions.php:3570
+#: lib/includes/template-functions.php:3659
 #. Translators: term name.
 msgid "Property in %s"
 msgstr ""
 
-#: lib/includes/template-functions.php:3572
+#: lib/includes/template-functions.php:3661
 msgid "Search Result"
 msgstr ""
 
-#: lib/includes/template-functions.php:3650
+#: lib/includes/template-functions.php:3739
 #. Translators: title, page number.
 msgid "Nothing found, please check back later."
 msgstr ""
 
-#: lib/includes/template-functions.php:3653
+#: lib/includes/template-functions.php:3742
 msgid "Nothing currently scheduled for inspection, please check back later."
 msgstr ""
 
-#: lib/includes/template-functions.php:3677
+#: lib/includes/template-functions.php:3766
 msgid "Listing not Found"
 msgstr ""
 
-#: lib/includes/template-functions.php:3678
+#: lib/includes/template-functions.php:3767
 msgid "Listing not found, expand your search criteria and try again."
 msgstr ""
 
-#: lib/includes/template-functions.php:3849
-#: lib/includes/template-functions.php:3931
-#: lib/includes/template-functions.php:3970
+#: lib/includes/template-functions.php:3938
+#: lib/includes/template-functions.php:4020
+#: lib/includes/template-functions.php:4059
 msgid "There was a problem with your submission."
 msgstr ""
 
-#: lib/includes/template-functions.php:3854
+#: lib/includes/template-functions.php:3943
 msgid "Too many submissions. Please try again later."
 msgstr ""
 
-#: lib/includes/template-functions.php:3859
+#: lib/includes/template-functions.php:3948
 msgid "Email is required."
 msgstr ""
 
-#: lib/includes/template-functions.php:3863
+#: lib/includes/template-functions.php:3952
 msgid "Invalid email."
 msgstr ""
 
-#: lib/includes/template-functions.php:3900
+#: lib/includes/template-functions.php:3989
 msgid "Invalid listing."
 msgstr ""
 
-#: lib/includes/template-functions.php:3912
+#: lib/includes/template-functions.php:4001
 msgid "Enquiry submitted via contact form."
 msgstr ""
 
-#: lib/includes/template-functions.php:3962
+#: lib/includes/template-functions.php:4051
 msgid "Your enquiry has been submitted."
 msgstr ""
 
-#: lib/includes/template-functions.php:4179
+#: lib/includes/template-functions.php:4268
 msgid "For Sale & Lease"
 msgstr ""
 
