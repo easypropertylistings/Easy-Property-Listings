@@ -3608,7 +3608,7 @@ function epl_hide_contact_note_from_rest( $response, $comment ) {
 	if ( epl_is_contact_note( $comment ) && ! current_user_can( 'edit_comment', $comment->comment_ID ) ) {
 		return new WP_Error(
 			'rest_cannot_read',
-			__( 'Sorry, you are not allowed to read this comment.', 'default' ),
+			__( 'You do not have permission to see this page.', 'easy-property-listings' ),
 			array( 'status' => rest_authorization_required_code() )
 		);
 	}
