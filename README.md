@@ -38,7 +38,7 @@ There are various ways you can contribute:
 
 ## Change Log
 
-= 3.6.6 December 23, 2026 =
+= 3.6.6 December 24, 2026 =
 
 -   Security: General security improvements.
 
