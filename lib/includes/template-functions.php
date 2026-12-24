@@ -3469,14 +3469,26 @@ function epl_is_contact_note( $comment ) {
 /**
  * Can the current request see contact notes in comment lists?
  *
- * Staff in wp-admin can. Everywhere else (the front end, feeds, the REST API,
- * visitors' AJAX requests) contact notes are left out.
+ * Staff in wp-admin who pass the Contact Access Level setting can. Everywhere else (the front end, feeds,
+ * the REST API, visitors' AJAX requests) contact notes are left out.
  *
  * @return bool
  * @since 3.6 Added.
+ * @since 3.6.6 Follows Contact Access Level: anyone who could write posts saw notes on the Comments screen and dashboard.
  */
 function epl_can_see_contact_notes() {
-	return is_admin() && current_user_can( 'edit_posts' );
+	return is_admin() && current_user_can( epl_contact_notes_capability() );
+}
+
+/**
+ * The permission needed to read or edit contact notes: editing contacts, which follows Contact Access Level.
+ *
+ * @return string
+ * @since 3.6.6 Added so every note check uses the contacts' own permission.
+ */
+function epl_contact_notes_capability() {
+	$post_type = get_post_type_object( 'epl_contact' );
+	return $post_type ? $post_type->cap->edit_posts : 'manage_options';
 }
 
 /**
@@ -3551,6 +3563,83 @@ function epl_hide_contact_notes_from_comment_feeds( $where ) {
 	return $where . epl_exclude_contact_notes_sql();
 }
 add_filter( 'comment_feed_where', 'epl_hide_contact_notes_from_comment_feeds' );
+
+/**
+ * Only users who can edit contacts can edit a contact note.
+ *
+ * WordPress lets anyone who can edit the listing edit its comments, and contact notes are comments on the listing.
+ *
+ * @param array  $caps    The capabilities WordPress will check.
+ * @param string $cap     The capability being checked.
+ * @param int    $user_id The user.
+ * @param array  $args    The comment ID, for edit_comment.
+ *
+ * @return array
+ * @since 3.6.6 Added: authors and editors could open and change notes on the Edit Comment screen.
+ */
+function epl_contact_note_capabilities( $caps, $cap, $user_id, $args ) {
+	if ( 'edit_comment' !== $cap || empty( $args[0] ) ) {
+		return $caps;
+	}
+
+	$comment = get_comment( $args[0] );
+
+	if ( ! $comment || ! epl_is_contact_note( $comment ) ) {
+		return $caps;
+	}
+
+	return array( epl_contact_notes_capability() );
+}
+add_filter( 'map_meta_cap', 'epl_contact_note_capabilities', 10, 4 );
+
+/**
+ * Refuse a contact note asked for by its ID in the REST API (/wp/v2/comments/ID).
+ *
+ * Comment lists already leave notes out (epl_hide_contact_notes_from_comment_queries()), but a single comment
+ * is loaded without a comment query.
+ *
+ * @param WP_REST_Response $response The comment's response.
+ * @param WP_Comment       $comment  The comment.
+ *
+ * @return WP_REST_Response|WP_Error
+ * @since 3.6.6 Added: a single note could be read by its ID.
+ */
+function epl_hide_contact_note_from_rest( $response, $comment ) {
+	if ( epl_is_contact_note( $comment ) && ! current_user_can( 'edit_comment', $comment->comment_ID ) ) {
+		return new WP_Error(
+			'rest_cannot_read',
+			__( 'You do not have permission to see this page.', 'easy-property-listings' ),
+			array( 'status' => rest_authorization_required_code() )
+		);
+	}
+
+	return $response;
+}
+add_filter( 'rest_prepare_comment', 'epl_hide_contact_note_from_rest', 10, 2 );
+
+/**
+ * Ignore a reply link (?replytocom=ID) that points at a contact note.
+ *
+ * The comment form would say "Leave a Reply to" and the contact's name.
+ *
+ * @return void
+ * @since 3.6.6 Added: the reply link showed a contact's name.
+ */
+function epl_ignore_reply_to_contact_note() {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only reads the ID WordPress itself reads.
+	$reply_to = isset( $_GET['replytocom'] ) ? absint( $_GET['replytocom'] ) : 0;
+
+	if ( ! $reply_to ) {
+		return;
+	}
+
+	$comment = get_comment( $reply_to );
+
+	if ( $comment && epl_is_contact_note( $comment ) && ! current_user_can( 'edit_comment', $comment->comment_ID ) ) {
+		unset( $_GET['replytocom'] );
+	}
+}
+add_action( 'template_redirect', 'epl_ignore_reply_to_contact_note' );
 
 /**
  * Archive Page Title
